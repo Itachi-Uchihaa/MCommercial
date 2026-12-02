@@ -76,6 +76,8 @@ export type Dossier = {
   devis_qr_menu: number;
   devis_qr_borne: number;
   devis_qr_commande: number;
+  /** Frais d'installation prévus au devis, en euros (null : pas encore saisis). */
+  devis_frais_installation: number | null;
   perdu_le: string | null;
   raison_perte: RaisonPerte | null;
   /** Jour où le commercial veut être rappelé de relancer le client. */
@@ -171,6 +173,9 @@ export type Equipements = Pick<
   | "devis_qr_borne"
   | "devis_qr_commande"
 >;
+
+/** Ce qui s'enregistre sous l'étape « Devis » : les équipements et les frais d'installation. */
+export type Devis = Equipements & Pick<Dossier, "devis_frais_installation">;
 
 /** Étapes affichées sur chaque carte, dans l'ordre du parcours commercial. */
 export type StepKey =

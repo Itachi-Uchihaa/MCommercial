@@ -6,7 +6,7 @@ import { enregistrerObjectifs } from "@/app/actions/objectifs";
 import { MOTIFS, absenceDe, fmtPeriode, periodesContinues } from "@/lib/absences";
 import { RDV_TYPES, addDays, colorOf, fmtHeure, fmtJourCourt, mondayOf } from "@/lib/agenda";
 import { deMois, debutDuMois, parisDay } from "@/lib/dates";
-import { EQUIPEMENTS, PAIEMENTS, RAISONS_PERTE, SOURCES, etapeDe, FILTRES_ETAPE } from "@/lib/dossiers";
+import { EQUIPEMENTS, PAIEMENTS, RAISONS_PERTE, SOURCES, etapeDe, fmtEuros, FILTRES_ETAPE } from "@/lib/dossiers";
 import type { Relance } from "@/lib/relances";
 import { PERIODES, type Periode, type StatsEquipe } from "@/lib/stats";
 import type { Absence, Dossier, Membre, RendezVous } from "@/lib/types";
@@ -599,6 +599,7 @@ function exporterCsv(dossiers: Dossier[], today: string) {
     ["Source", (d) => (d.source ? SOURCES[d.source] : "")],
     ["Premier RDV le", (d) => d.rdv_le],
     ...EQUIPEMENTS.map(({ key, label }): [string, (d: Dossier) => string] => [`Devis : ${label}`, (d) => String(d[key])]),
+    ["Devis : frais d’installation (€)", (d) => (d.devis_frais_installation == null ? "" : fmtEuros(Number(d.devis_frais_installation)))],
     ["Devis préparé le", (d) => jour(d.devis_prepare_le)],
     ["Devis envoyé le", (d) => jour(d.devis_fait_le)],
     ["Signé le", (d) => jour(d.signature_le)],

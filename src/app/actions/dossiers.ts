@@ -10,7 +10,7 @@ import { getCurrentMembre, peutAdministrer } from "@/lib/auth";
 import { notifierEquipe } from "@/lib/push";
 import { DEVIS_SANS_REPONSE_JOURS } from "@/lib/relances";
 import { createClient } from "@/lib/supabase/server";
-import type { Dossier, DossierInfos, EtapeDatee, EtapeManuelle, Equipements, Paiement, RaisonPerte, Source } from "@/lib/types";
+import type { Devis, Dossier, DossierInfos, EtapeDatee, EtapeManuelle, Paiement, RaisonPerte, Source } from "@/lib/types";
 
 export type Result = { ok: true; id?: string } | { ok: false; error: string };
 
@@ -184,15 +184,22 @@ export async function enregistrerAbonnement(id: string, prix: number | null): Pr
   });
 }
 
-/** Quantités d'équipements du devis (0 à 99 chacune). La base l'écrit dans le journal. */
-export async function enregistrerEquipements(id: string, input: Equipements): Promise<Result> {
-  return run("Les équipements n’ont pas pu être enregistrés.", async () => {
-    const patch = {} as Equipements;
+/**
+ * Étape « Devis » : quantités d'équipements (0 à 99 chacune) et frais d'installation
+ * (euros, null : pas de frais saisis). La base l'écrit dans le journal.
+ */
+export async function enregistrerDevis(id: string, input: Devis): Promise<Result> {
+  return run("Le devis n’a pas pu être enregistré.", async () => {
+    const patch = {} as Devis;
     for (const { key } of EQUIPEMENTS) {
       const n = Number(input[key]);
       if (!Number.isInteger(n) || n < 0 || n > 99) throw new Refus("Chaque quantité doit être un nombre entre 0 et 99.");
       patch[key] = n;
     }
+    const frais = input.devis_frais_installation;
+    if (frais !== null && (typeof frais !== "number" || !Number.isFinite(frais) || frais < 0 || frais >= 100000))
+      throw new Refus("Indique des frais d’installation en euros, par exemple 150.");
+    patch.devis_frais_installation = frais === null ? null : Math.round(frais * 100) / 100;
     const supabase = await createClient();
     const { error } = await supabase.from("dossiers").update(patch).eq("id", id);
     if (error) throw error;

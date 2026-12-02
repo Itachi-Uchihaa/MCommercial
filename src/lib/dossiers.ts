@@ -218,6 +218,10 @@ export const EQUIPEMENTS: { key: keyof Equipements; label: string; un: string; p
   { key: "devis_qr_commande", label: "QR prise de commande", un: "QR prise de commande", pluriel: "QR prise de commande" },
 ];
 
+/** « 150 » ou « 149,90 » : montant en euros, sans décimales s'il est rond. */
+export const fmtEuros = (n: number) =>
+  n.toLocaleString("fr-FR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+
 /** « 2 iPad · 1 imprimante Epson · 1 TPE Smile » (null si rien n'est prévu). */
 export function resumeEquipements(d: Equipements) {
   const parts = EQUIPEMENTS.filter((e) => d[e.key] > 0).map((e) => `${d[e.key]} ${d[e.key] > 1 ? e.pluriel : e.un}`);

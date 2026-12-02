@@ -305,10 +305,10 @@ export function Fiche({ me, canAdmin, equipe, today, nowTime, dossier, rdvs, jou
                     onToggle={d.perdu_le ? undefined : () => etape(s.key as EtapeManuelle, !fait)}
                     disabled={pending}
                     extra={
-                      // Équipements du devis : toujours proposés (quantités à 0 par défaut)
+                      // Équipements et frais d'installation du devis : toujours proposés (quantités à 0 par défaut)
                       s.key === "devis_prepare" ? (
                         <EquipementsDevis
-                          key={EQUIPEMENTS.map((e) => d[e.key]).join("-")}
+                          key={[...EQUIPEMENTS.map((e) => d[e.key]), d.devis_frais_installation ?? "aucun"].join("-")}
                           dossierId={d.id}
                           valeurs={d}
                           onMessage={showToast}

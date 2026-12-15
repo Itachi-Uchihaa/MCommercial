@@ -28,6 +28,7 @@ export function NouveauDossier({ me, canAdmin, equipe, existants }: Props) {
   const [manuel, setManuel] = useState(false);
   const [infos, setInfos] = useState<DossierInfos>({
     restaurant: "",
+    raison_sociale: null,
     commercial: commerciaux.includes(me.nom) ? me.nom : canAdmin ? SUPPORT : commerciaux[0],
     siret: null,
     mail: null,
@@ -86,7 +87,8 @@ export function NouveauDossier({ me, canAdmin, equipe, existants }: Props) {
     setManuel(false);
     setError(null);
     setNomInvalide(false);
-    setInfos((i) => ({ ...i, restaurant: e.nom, adresse: e.adresse, gerant: e.gerant, siret: e.siret, activite: e.activite }));
+    // Nom du restaurant = enseigne (ou la raison sociale quand l'annuaire n'a pas d'enseigne)
+    setInfos((i) => ({ ...i, raison_sociale: e.raisonSociale, restaurant: e.nom, adresse: e.adresse, gerant: e.gerant, siret: e.siret, activite: e.activite }));
     // Sur téléphone, le formulaire apparaît sous la liste : on l'amène à l'écran
     setTimeout(() => formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   }

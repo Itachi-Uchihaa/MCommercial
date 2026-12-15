@@ -44,8 +44,11 @@ function infosValides(input: DossierInfos): DossierInfos {
     throw new Refus("Indique un SIREN (9 chiffres) ou un SIRET (14 chiffres).");
   if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) throw new Refus("Cette adresse e-mail n’est pas valide. Vérifie-la.");
   if (input.source && !SOURCES.includes(input.source)) throw new Refus("Source du contact inconnue. Recharge la page et réessaie.");
+  const raisonSociale = vide(input.raison_sociale);
+  if (raisonSociale && raisonSociale.length > 200) throw new Refus("La raison sociale est trop longue (200 caractères au plus).");
   return {
     restaurant,
+    raison_sociale: raisonSociale,
     commercial: input.commercial,
     siret,
     mail,

@@ -31,6 +31,7 @@ export function DossierSheet(props: Props) {
 function Form({ dossier: d, commerciaux, meNom, onSaved, onSupprimer }: Props) {
   const [infos, setInfos] = useState<DossierInfos>({
     restaurant: d.restaurant,
+    raison_sociale: d.raison_sociale,
     commercial: d.commercial,
     siret: d.siret,
     mail: d.mail,

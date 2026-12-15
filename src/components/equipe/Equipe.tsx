@@ -588,6 +588,7 @@ function exporterCsv(dossiers: Dossier[], today: string) {
   const etape = (d: Dossier) => FILTRES_ETAPE.find((f) => f.key === etapeDe(d))?.label ?? "";
   const jour = (ts: string | null) => (ts ? parisDay(ts) : "");
   const colonnes: [string, (d: Dossier) => string | null][] = [
+    ["Raison sociale", (d) => d.raison_sociale],
     ["Restaurant", (d) => d.restaurant],
     ["Commercial", (d) => d.commercial],
     ["Étape", etape],

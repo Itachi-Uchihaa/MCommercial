@@ -454,6 +454,8 @@ export function Fiche({ me, canAdmin, equipe, today, nowTime, dossier, rdvs, jou
               </button>
             </div>
             <dl className="mt-1 grid grid-cols-[96px_minmax(0,1fr)] gap-x-3 gap-y-2.5 text-[14.5px]">
+              <Info label="Raison sociale">{d.raison_sociale}</Info>
+              <Info label="Restaurant">{d.restaurant}</Info>
               <Info label="Gérant">{d.gerant}</Info>
               <Info label="Téléphone">
                 {d.telephone && (

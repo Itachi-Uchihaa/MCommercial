@@ -75,7 +75,7 @@ export function DossiersList({ me, canAdmin, equipe, today, dossiers, prochains,
       .filter(
         (d) =>
           !q ||
-          [d.restaurant, d.siret, d.mail, d.gerant, d.adresse, d.commercial, d.telephone].some((v) => normalise(v).includes(q)),
+          [d.restaurant, d.raison_sociale, d.siret, d.mail, d.gerant, d.adresse, d.commercial, d.telephone].some((v) => normalise(v).includes(q)),
       )
       .sort((a, b) => Number(!!relances[b.id]) - Number(!!relances[a.id])); // à relancer d'abord
   }, [scope, filtres.etape, filtres.q, relances]);

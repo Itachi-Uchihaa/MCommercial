@@ -22,6 +22,19 @@ export function DossierFields({ value: v, onChange, commerciaux, meNom, hideSire
   return (
     <>
       <label className="mb-3 block">
+        <span className={label}>Raison sociale</span>
+        <input
+          className="input"
+          name="raison_sociale"
+          placeholder="Ex. SAS Marco Restauration"
+          value={v.raison_sociale ?? ""}
+          onChange={(e) => onChange({ raison_sociale: e.target.value })}
+          maxLength={200}
+          autoComplete="off"
+        />
+      </label>
+
+      <label className="mb-3 block">
         <span className={label}>
           Nom du restaurant <span className="text-danger">*</span>
         </span>

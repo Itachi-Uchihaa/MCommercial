@@ -85,7 +85,7 @@ export function Clients({ me, canAdmin, equipe, dossiers, initial }: Props) {
       .filter(
         (d) =>
           !q ||
-          [d.restaurant, d.gerant, d.adresse, d.telephone, d.mail, d.siret, d.commercial, d.activite].some((v) =>
+          [d.restaurant, d.raison_sociale, d.gerant, d.adresse, d.telephone, d.mail, d.siret, d.commercial, d.activite].some((v) =>
             normalise(v).includes(q),
           ),
       )

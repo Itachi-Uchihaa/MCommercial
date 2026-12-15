@@ -20,6 +20,8 @@ export type Dossier = {
   id: string;
   commercial: string;
   restaurant: string;
+  /** Raison sociale de l'entreprise (nom légal), à côté du nom du restaurant (enseigne). */
+  raison_sociale: string | null;
   siret: string | null;
   mail: string | null;
   telephone: string | null;
@@ -91,7 +93,7 @@ export type Dossier = {
 /** Champs de la fiche « Infos », modifiables par le formulaire du dossier. */
 export type DossierInfos = Pick<
   Dossier,
-  "restaurant" | "commercial" | "siret" | "mail" | "telephone" | "gerant" | "adresse" | "activite" | "source" | "notes"
+  "restaurant" | "raison_sociale" | "commercial" | "siret" | "mail" | "telephone" | "gerant" | "adresse" | "activite" | "source" | "notes"
 >;
 
 /** Ce dont l'agenda a besoin pour proposer les dossiers dans la fiche RDV. */
